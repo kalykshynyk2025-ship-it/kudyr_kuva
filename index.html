@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Кудыр кува — Тени двора</title>
+    <link rel="stylesheet" href="./css/style.css" />
+  </head>
+  <body>
+    <div id="app">
+      <header class="hud" id="hud">
+        <div>Собрано: <span id="collectedCount">0</span> / 30</div>
+        <div>Инвентарь: <span id="carryCount">0</span> / 6</div>
+        <div>Уровень: <span id="levelName">—</span></div>
+      </header>
+
+      <main class="game-shell">
+        <canvas id="gameCanvas" width="960" height="540" aria-label="Игровое поле"></canvas>
+
+        <section class="overlay" id="menuScreen">
+          <h1>Кудыр кува: Тени и добыча</h1>
+          <p class="tagline">Собирайте вещи, прячьтесь во тьме и избегайте людей.</p>
+          <div class="menu-buttons">
+            <button data-action="start">Start Game</button>
+            <button data-action="level-select">Level Select</button>
+            <button data-action="help">Controls / Help</button>
+            <button data-action="sound">Sound: Off (stub)</button>
+          </div>
+        </section>
+
+        <section class="overlay hidden" id="levelScreen">
+          <h2>Выбор уровня</h2>
+          <div class="menu-buttons">
+            <button data-level="0">1. Двор возле избы</button>
+            <button data-level="1">2. Подпол</button>
+            <button data-level="2">3. Сарай</button>
+            <button data-action="back">Назад</button>
+          </div>
+        </section>
+
+        <section class="overlay hidden" id="helpScreen">
+          <h2>Управление</h2>
+          <ul>
+            <li>WASD / стрелки — движение.</li>
+            <li>E — подобрать ближайший предмет (до 6).</li>
+            <li>Q — бросить предмет на землю.</li>
+            <li>R — рестарт текущего уровня.</li>
+            <li>ESC — в меню.</li>
+          </ul>
+          <p>Игрок заметен людям только в освещённой области и в их конусе зрения.</p>
+          <button data-action="back">Назад</button>
+        </section>
+
+        <section class="overlay hidden" id="gameOverScreen">
+          <h2>Game Over</h2>
+          <p>Вас заметили. Попробуйте снова и держитесь в тени.</p>
+          <div class="menu-buttons">
+            <button data-action="restart">Restart</button>
+            <button data-action="menu">Main Menu</button>
+          </div>
+        </section>
+
+        <section class="overlay hidden" id="victoryScreen">
+          <h2>Victory</h2>
+          <p>Кудыр кува собрала 30 предметов и осталась незамеченной!</p>
+          <div class="menu-buttons">
+            <button data-action="restart">Play Again</button>
+            <button data-action="menu">Main Menu</button>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script type="module" src="./js/main.js"></script>
+  </body>
+</html>
